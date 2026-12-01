@@ -1,0 +1,21 @@
+name: standard
+
+deploy_to:
+  - opencode
+  - copilot
+  - claude
+
+static:
+  agents:
+    opencode:
+      mode: primary
+      permission:
+        bash:
+          "*": allow
+          "git commit*": ask
+          "git push*": ask
+          "git reset --hard*": ask
+          "git clean*": ask
+          "rm *": ask
+        external_directory: ask
+        doom_loop: ask
